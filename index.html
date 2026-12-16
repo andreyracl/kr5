@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Ресток — проверенная б/у техника в Москве. Сравните цены, характеристики и состояние устройств. Самовывоз у метро Юго-Западная."
+    />
+    <link rel="icon" href="./mark.svg" />
+    <title>Ресток — магазин б/у техники</title>
+    <script>
+      try {
+        if (localStorage.getItem('restok:theme') === 'light')
+          document.documentElement.dataset.theme = 'light';
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

@@ -1,0 +1,404 @@
+{
+  "checks": [
+    {
+      "width": 360,
+      "route": "#/",
+      "scrollWidth": 360,
+      "brokenImages": 0,
+      "missingAlt": 0,
+      "headings": 1
+    },
+    {
+      "width": 360,
+      "route": "#/catalog",
+      "scrollWidth": 360,
+      "brokenImages": 0,
+      "missingAlt": 0,
+      "headings": 1
+    },
+    {
+      "width": 360,
+      "route": "#/product/iphone-13",
+      "scrollWidth": 360,
+      "brokenImages": 0,
+      "missingAlt": 0,
+      "headings": 1
+    },
+    {
+      "width": 360,
+      "route": "#/cart",
+      "scrollWidth": 360,
+      "brokenImages": 0,
+      "missingAlt": 0,
+      "headings": 1
+    },
+    {
+      "width": 360,
+      "route": "#/checkout",
+      "scrollWidth": 360,
+      "brokenImages": 0,
+      "missingAlt": 0,
+      "headings": 1
+    },
+    {
+      "width": 360,
+      "route": "#/favorites",
+      "scrollWidth": 360,
+      "brokenImages": 0,
+      "missingAlt": 0,
+      "headings": 1
+    },
+    {
+      "width": 360,
+      "route": "#/profile",
+      "scrollWidth": 360,
+      "brokenImages": 0,
+      "missingAlt": 0,
+      "headings": 1
+    },
+    {
+      "width": 360,
+      "route": "#/orders",
+      "scrollWidth": 360,
+      "brokenImages": 0,
+      "missingAlt": 0,
+      "headings": 1
+    },
+    {
+      "width": 360,
+      "route": "#/about",
+      "scrollWidth": 360,
+      "brokenImages": 0,
+      "missingAlt": 0,
+      "headings": 1
+    },
+    {
+      "width": 360,
+      "route": "#/contacts",
+      "scrollWidth": 360,
+      "brokenImages": 0,
+      "missingAlt": 0,
+      "headings": 1
+    },
+    {
+      "width": 430,
+      "route": "#/",
+      "scrollWidth": 430,
+      "brokenImages": 0,
+      "missingAlt": 0,
+      "headings": 1
+    },
+    {
+      "width": 430,
+      "route": "#/catalog",
+      "scrollWidth": 430,
+      "brokenImages": 0,
+      "missingAlt": 0,
+      "headings": 1
+    },
+    {
+      "width": 430,
+      "route": "#/product/iphone-13",
+      "scrollWidth": 430,
+      "brokenImages": 0,
+      "missingAlt": 0,
+      "headings": 1
+    },
+    {
+      "width": 430,
+      "route": "#/cart",
+      "scrollWidth": 430,
+      "brokenImages": 0,
+      "missingAlt": 0,
+      "headings": 1
+    },
+    {
+      "width": 430,
+      "route": "#/checkout",
+      "scrollWidth": 430,
+      "brokenImages": 0,
+      "missingAlt": 0,
+      "headings": 1
+    },
+    {
+      "width": 430,
+      "route": "#/favorites",
+      "scrollWidth": 430,
+      "brokenImages": 0,
+      "missingAlt": 0,
+      "headings": 1
+    },
+    {
+      "width": 430,
+      "route": "#/profile",
+      "scrollWidth": 430,
+      "brokenImages": 0,
+      "missingAlt": 0,
+      "headings": 1
+    },
+    {
+      "width": 430,
+      "route": "#/orders",
+      "scrollWidth": 430,
+      "brokenImages": 0,
+      "missingAlt": 0,
+      "headings": 1
+    },
+    {
+      "width": 430,
+      "route": "#/about",
+      "scrollWidth": 430,
+      "brokenImages": 0,
+      "missingAlt": 0,
+      "headings": 1
+    },
+    {
+      "width": 430,
+      "route": "#/contacts",
+      "scrollWidth": 430,
+      "brokenImages": 0,
+      "missingAlt": 0,
+      "headings": 1
+    },
+    {
+      "width": 768,
+      "route": "#/",
+      "scrollWidth": 768,
+      "brokenImages": 0,
+      "missingAlt": 0,
+      "headings": 1
+    },
+    {
+      "width": 768,
+      "route": "#/catalog",
+      "scrollWidth": 768,
+      "brokenImages": 0,
+      "missingAlt": 0,
+      "headings": 1
+    },
+    {
+      "width": 768,
+      "route": "#/product/iphone-13",
+      "scrollWidth": 768,
+      "brokenImages": 0,
+      "missingAlt": 0,
+      "headings": 1
+    },
+    {
+      "width": 768,
+      "route": "#/cart",
+      "scrollWidth": 768,
+      "brokenImages": 0,
+      "missingAlt": 0,
+      "headings": 1
+    },
+    {
+      "width": 768,
+      "route": "#/checkout",
+      "scrollWidth": 768,
+      "brokenImages": 0,
+      "missingAlt": 0,
+      "headings": 1
+    },
+    {
+      "width": 768,
+      "route": "#/favorites",
+      "scrollWidth": 768,
+      "brokenImages": 0,
+      "missingAlt": 0,
+      "headings": 1
+    },
+    {
+      "width": 768,
+      "route": "#/profile",
+      "scrollWidth": 768,
+      "brokenImages": 0,
+      "missingAlt": 0,
+      "headings": 1
+    },
+    {
+      "width": 768,
+      "route": "#/orders",
+      "scrollWidth": 768,
+      "brokenImages": 0,
+      "missingAlt": 0,
+      "headings": 1
+    },
+    {
+      "width": 768,
+      "route": "#/about",
+      "scrollWidth": 768,
+      "brokenImages": 0,
+      "missingAlt": 0,
+      "headings": 1
+    },
+    {
+      "width": 768,
+      "route": "#/contacts",
+      "scrollWidth": 768,
+      "brokenImages": 0,
+      "missingAlt": 0,
+      "headings": 1
+    },
+    {
+      "width": 1024,
+      "route": "#/",
+      "scrollWidth": 1024,
+      "brokenImages": 0,
+      "missingAlt": 0,
+      "headings": 1
+    },
+    {
+      "width": 1024,
+      "route": "#/catalog",
+      "scrollWidth": 1024,
+      "brokenImages": 0,
+      "missingAlt": 0,
+      "headings": 1
+    },
+    {
+      "width": 1024,
+      "route": "#/product/iphone-13",
+      "scrollWidth": 1024,
+      "brokenImages": 0,
+      "missingAlt": 0,
+      "headings": 1
+    },
+    {
+      "width": 1024,
+      "route": "#/cart",
+      "scrollWidth": 1024,
+      "brokenImages": 0,
+      "missingAlt": 0,
+      "headings": 1
+    },
+    {
+      "width": 1024,
+      "route": "#/checkout",
+      "scrollWidth": 1024,
+      "brokenImages": 0,
+      "missingAlt": 0,
+      "headings": 1
+    },
+    {
+      "width": 1024,
+      "route": "#/favorites",
+      "scrollWidth": 1024,
+      "brokenImages": 0,
+      "missingAlt": 0,
+      "headings": 1
+    },
+    {
+      "width": 1024,
+      "route": "#/profile",
+      "scrollWidth": 1024,
+      "brokenImages": 0,
+      "missingAlt": 0,
+      "headings": 1
+    },
+    {
+      "width": 1024,
+      "route": "#/orders",
+      "scrollWidth": 1024,
+      "brokenImages": 0,
+      "missingAlt": 0,
+      "headings": 1
+    },
+    {
+      "width": 1024,
+      "route": "#/about",
+      "scrollWidth": 1024,
+      "brokenImages": 0,
+      "missingAlt": 0,
+      "headings": 1
+    },
+    {
+      "width": 1024,
+      "route": "#/contacts",
+      "scrollWidth": 1024,
+      "brokenImages": 0,
+      "missingAlt": 0,
+      "headings": 1
+    },
+    {
+      "width": 1440,
+      "route": "#/",
+      "scrollWidth": 1440,
+      "brokenImages": 0,
+      "missingAlt": 0,
+      "headings": 1
+    },
+    {
+      "width": 1440,
+      "route": "#/catalog",
+      "scrollWidth": 1440,
+      "brokenImages": 0,
+      "missingAlt": 0,
+      "headings": 1
+    },
+    {
+      "width": 1440,
+      "route": "#/product/iphone-13",
+      "scrollWidth": 1440,
+      "brokenImages": 0,
+      "missingAlt": 0,
+      "headings": 1
+    },
+    {
+      "width": 1440,
+      "route": "#/cart",
+      "scrollWidth": 1440,
+      "brokenImages": 0,
+      "missingAlt": 0,
+      "headings": 1
+    },
+    {
+      "width": 1440,
+      "route": "#/checkout",
+      "scrollWidth": 1440,
+      "brokenImages": 0,
+      "missingAlt": 0,
+      "headings": 1
+    },
+    {
+      "width": 1440,
+      "route": "#/favorites",
+      "scrollWidth": 1440,
+      "brokenImages": 0,
+      "missingAlt": 0,
+      "headings": 1
+    },
+    {
+      "width": 1440,
+      "route": "#/profile",
+      "scrollWidth": 1440,
+      "brokenImages": 0,
+      "missingAlt": 0,
+      "headings": 1
+    },
+    {
+      "width": 1440,
+      "route": "#/orders",
+      "scrollWidth": 1440,
+      "brokenImages": 0,
+      "missingAlt": 0,
+      "headings": 1
+    },
+    {
+      "width": 1440,
+      "route": "#/about",
+      "scrollWidth": 1440,
+      "brokenImages": 0,
+      "missingAlt": 0,
+      "headings": 1
+    },
+    {
+      "width": 1440,
+      "route": "#/contacts",
+      "scrollWidth": 1440,
+      "brokenImages": 0,
+      "missingAlt": 0,
+      "headings": 1
+    }
+  ]
+}
