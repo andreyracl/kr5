@@ -6,67 +6,77 @@
     {
       "title": "Поиск по нескольким словам с опечаткой, фильтры, сортировка и сброс",
       "status": "passed",
-      "durationMs": 901
+      "durationMs": 980
     },
     {
       "title": "Избранное сохраняется при перезагрузке",
       "status": "passed",
-      "durationMs": 1173
+      "durationMs": 1745
     },
     {
       "title": "Корзина, суммы, счётчик, диапазон 1–20, удаление",
       "status": "passed",
-      "durationMs": 1814
+      "durationMs": 1836
     },
     {
       "title": "Промокоды, замена, порог скидки и пересчёт",
       "status": "passed",
-      "durationMs": 1544
+      "durationMs": 1435
     },
     {
       "title": "Очистка с подтверждением, пустая корзина и недоступный товар",
       "status": "passed",
-      "durationMs": 1420
+      "durationMs": 1370
     },
     {
       "title": "Профиль, ошибки, фокус, автозаполнение",
       "status": "passed",
-      "durationMs": 912
+      "durationMs": 940
     },
     {
       "title": "Оформление, проверка полей, история, комментарий, повтор по актуальной цене",
       "status": "passed",
-      "durationMs": 2478
+      "durationMs": 2757
     },
     {
       "title": "Прямая покупка, сдача и сохранение остальной корзины",
       "status": "passed",
-      "durationMs": 1738
+      "durationMs": 1848
     },
     {
       "title": "Темы и уменьшение движения",
       "status": "passed",
-      "durationMs": 441
+      "durationMs": 467
     },
     {
       "title": "Повреждённое и заблокированное хранилище",
       "status": "passed",
-      "durationMs": 1200
+      "durationMs": 1077
     },
     {
       "title": "Мобильная навигация и корзина",
       "status": "passed",
-      "durationMs": 881
+      "durationMs": 1337
     },
     {
       "title": "Адаптивность десяти страниц на пяти ширинах и снимки интерфейса",
       "status": "passed",
-      "durationMs": 3953
+      "durationMs": 3915
     },
     {
       "title": "Подвал — значки, ссылка на карту и электронная почта",
       "status": "passed",
-      "durationMs": 377
+      "durationMs": 364
+    },
+    {
+      "title": "Закрепление шапки и фильтров, кнопка «Наверх» и мобильная панель",
+      "status": "passed",
+      "durationMs": 2088
+    },
+    {
+      "title": "Личный кабинет — адрес, отмена изменений, счётчики и детали заказа",
+      "status": "passed",
+      "durationMs": 1215
     }
   ]
 }

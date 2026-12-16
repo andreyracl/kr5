@@ -138,6 +138,7 @@ test('Очистка с подтверждением, пустая корзин�
 });
 test('Профиль, ошибки, фокус, автозаполнение', async ({ page }) => {
   await route(page, 'profile');
+  await btn(page, 'Редактировать').click();
   await btn(page, 'Сохранить профиль').click();
   await expect(page.locator('.errors')).toBeFocused();
   await page.locator('.errors button').first().click();
@@ -344,9 +345,89 @@ test('Подвал — значки, ссылка на карту и элект�
   const contacts = page.locator('footer .footer-contacts');
   await expect(contacts.locator('svg[aria-hidden="true"]')).toHaveCount(3);
   await expect(contacts.locator('p')).toContainText('Ежедневно с 10:00 до 20:00');
-  await expect(contacts.getByText('shop@restok.example')).toBeVisible();
-  await expect(contacts.locator('a[href^="mailto:"]')).toHaveAttribute('href', 'mailto:shop@restok.example');
+  await expect(contacts.getByText('restok@shop.ru')).toBeVisible();
+  await expect(contacts.locator('a[href^="mailto:"]')).toHaveAttribute('href', 'mailto:restok@shop.ru');
   await contacts.getByText('Москва, просп. Вернадского, 113').click();
   await expect(page.locator('main h1')).toHaveText('Контакты');
   await expect(page.locator('main iframe')).toHaveAttribute('src', /yandex\.ru\/map-widget/);
+});
+
+test('Закрепление шапки и фильтров, кнопка «Наверх» и мобильная панель', async ({ page }) => {
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.emulateMedia({ reducedMotion: width === 390 ? 'reduce' : 'no-preference' });
+    await route(page, 'catalog');
+    const up = btn(page, 'Наверх');
+    await expect(up).toBeHidden();
+    await expect(page.locator('footer button')).toHaveCount(0);
+    await page.evaluate(() => window.scrollTo(0, 650));
+    await expect(up).toBeVisible();
+    await expect
+      .poll(async () => page.locator('header').evaluate((el) => el.getBoundingClientRect().top))
+      .toBe(0);
+    await page.evaluate(() => Promise.all(document.getAnimations().map(animation => animation.finished)));
+    const gap = await page.evaluate(
+      () =>
+        document.querySelector('.filters').getBoundingClientRect().top -
+        document.querySelector('header').getBoundingClientRect().bottom,
+    );
+    expect(gap).toBeGreaterThanOrEqual(-1);
+    expect(gap).toBeLessThanOrEqual(17);
+    const pos = await up.boundingBox();
+    expect(pos.x).toBeGreaterThan(width - 90);
+    expect(pos.y).toBeGreaterThan(710);
+    await up.click();
+    await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+    await expect(up).toBeHidden();
+    if (width === 390) {
+      await page.evaluate(() => window.scrollTo(0, 700));
+      await page.locator('.filter-toggle').click();
+      await field(page, 'category').selectOption({ label: 'Ноутбуки' });
+      await page.locator('.show-results').click();
+      await expect(page.locator('.card')).toHaveCount(2);
+      await expect(page.locator('.filter-toggle')).toHaveAttribute('aria-expanded', 'false');
+      await btn(page, 'Сбросить').click();
+      await expect(page.locator('.card')).toHaveCount(10);
+    }
+  }
+});
+test('Личный кабинет — адрес, отмена изменений, счётчики и детали заказа', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await route(page, 'profile');
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.evaluate(() => document.fonts.ready);
+    await page.screenshot({
+      path: 'reports/react-profile-' + (width === 390 ? 'mobile' : 'desktop') + '.jpg',
+      type: 'jpeg',
+      quality: 90,
+      fullPage: true,
+    });
+  }
+  await btn(page, 'Редактировать').click();
+  await customer(page);
+  await field(page, 'address').fill('Тестовая ул., 11');
+  await btn(page, 'Сохранить профиль').click();
+  await page.reload();
+  await expect(page.locator('.avatar')).toHaveText('А');
+  await btn(page, 'Редактировать').click();
+  await field(page, 'name').fill('Иван');
+  await btn(page, 'Отмена').click();
+  await expect(page.locator('.identity strong')).toHaveText('Андрей');
+  await route(page, 'catalog');
+  await page.locator('.favorite').first().click();
+  await catalogAdd(page);
+  await route(page, 'checkout?buy=iphone-13');
+  await field(page, 'delivery').selectOption('courier');
+  await expect(field(page, 'address')).toHaveValue('Тестовая ул., 11');
+  await field(page, 'delivery').selectOption('pickup');
+  await schedule(page);
+  await btn(page, 'Подтвердить заказ').click();
+  await expect(page.locator('.success')).toBeVisible();
+  await route(page, 'profile');
+  await expect(page.locator('.personal-data')).toContainText('Тестовая ул., 11');
+  await expect(page.locator('.account-links a span')).toHaveText(['1', '1', '1']);
+  await page.locator('.recent-row').click();
+  await expect(page.locator('h1')).toHaveText('Детали заказа');
+  await expect(page.locator('.total strong')).toHaveText('36 900 ₽');
 });

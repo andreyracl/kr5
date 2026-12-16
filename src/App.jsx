@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useState, useRef, useLayoutEffect } from 'react';
 import {
   Sun,
   Moon,
@@ -32,6 +32,7 @@ const titles = {
   '/orders': 'История заказов',
   '/checkout': 'Оформление заказа',
 };
+const email = 'restok@shop.ru';
 const address = 'Москва, просп. Вернадского, 113';
 const mapPoint = encodeURIComponent('Москва, проспект Вернадского, 113');
 
@@ -65,9 +66,19 @@ function Theme() {
 }
 function Header({ path }) {
   const { state, cart } = useShop();
+  const header = useRef(null);
+  useLayoutEffect(() => {
+    const updateHeight = () => {
+      document.documentElement.style.setProperty('--header-height', header.current.offsetHeight + 'px');
+    };
+    updateHeight();
+    const observer = new ResizeObserver(updateHeight);
+    observer.observe(header.current);
+    return () => observer.disconnect();
+  }, []);
   const count = cart.reduce((s, p) => s + p.quantity, 0);
   return (
-    <header>
+    <header ref={header}>
       <div className="strip">
         <div className="wrap">
           <a href="#/contacts">
@@ -133,28 +144,39 @@ function Footer() {
               <Clock3 aria-hidden="true" />
               <span>Ежедневно с 10:00 до 20:00</span>
             </p>
-            <a href="mailto:shop@restok.example">
+            <a href={'mailto:' + email}>
               <Mail aria-hidden="true" />
-              <span>shop@restok.example</span>
+              <span>{email}</span>
             </a>
           </div>
         </div>
         <div className="bottom">
           <span>© 2026 Ресток</span>
-          <button
-            className="link"
-            onClick={() => {
-              window.scrollTo(0, 0);
-              document.querySelector('header .brand').focus();
-            }}
-          >
-            Наверх <ArrowUp />
-          </button>
         </div>
       </div>
     </footer>
   );
 }
+function BackToTop() {
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setVisible(window.scrollY > 120);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+  function goUp() {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelector('header .brand')?.focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: reduced ? 'instant' : 'smooth' });
+  }
+  return visible ? (
+    <button className="back-top" aria-label="Наверх" title="Наверх" onClick={goUp}>
+      <ArrowUp aria-hidden="true" />
+    </button>
+  ) : null;
+}
+
 function Picture({ about = false }) {
   const name = about ? 'workbench' : 'store';
   return (
@@ -283,8 +305,8 @@ function Contacts() {
         <div className="stack">
           <h2>{address}</h2>
           <p>м. Юго-Западная · Ежедневно с 10:00 до 20:00</p>
-          <a className="link" href="mailto:shop@restok.example">
-            shop@restok.example
+          <a className="link" href={'mailto:' + email}>
+            {email}
           </a>
           <p>
             Заберите заказ в магазине или выберите доставку курьером по Москве. При получении можно
@@ -336,7 +358,7 @@ export default function App() {
     '/favorites': <Catalog key="favorites" favorites />,
     '/cart': <Cart />,
     '/checkout': <Checkout buy={new URLSearchParams(query).get('buy')} />,
-    '/orders': <Orders />,
+    '/orders': <Orders selectedId={new URLSearchParams(query).get('id')} />,
     '/profile': <Profile />,
     '/about': <About />,
     '/contacts': <Contacts />,
@@ -351,6 +373,7 @@ export default function App() {
         {product ? <Product product={product} /> : pages[path] || <Empty title="Страница не найдена" />}
       </main>
       <Footer />
+      <BackToTop />
     </>
   );
 }

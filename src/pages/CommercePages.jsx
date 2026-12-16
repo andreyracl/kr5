@@ -1,5 +1,19 @@
 import { useState, useRef } from 'react';
-import { Heart, History, ChevronRight, CheckCircle2, RotateCcw } from 'lucide-react';
+import {
+  Heart,
+  Package,
+  PackageOpen,
+  ArrowRight,
+  ShoppingCart,
+  UserRound,
+  PencilLine,
+  Mail,
+  Phone,
+  MapPin,
+  ChevronRight,
+  CheckCircle2,
+  RotateCcw,
+} from 'lucide-react';
 import { findProduct } from '../data';
 import { useShop } from '../store';
 import {
@@ -11,7 +25,7 @@ import {
   times,
   payments,
 } from '../utils';
-import { Empty, Totals } from '../ui';
+import { Empty, Totals, Image } from '../ui';
 
 const dateRu = (date) =>
   new Date(date).toLocaleDateString('ru-RU', {
@@ -111,39 +125,188 @@ function ContactsForm({ form }) {
     </div>
   );
 }
-export function Profile() {
+function ProfileEditor({ onClose }) {
   const { state, dispatch, notify } = useShop();
-  const form = useForm(state.profile, validateProfile, (data) => {
-    dispatch({ type: 'profile', data });
-    notify('Профиль сохранён');
-  });
+  const form = useForm(
+    state.profile,
+    (values) => {
+      const errors = validateProfile(values);
+      if (values.address.trim() && values.address.trim().length < 5)
+        errors.address = 'Укажите улицу и дом.';
+      return errors;
+    },
+    (data) => {
+      dispatch({ type: 'profile', data });
+      notify('Профиль сохранён');
+      onClose();
+    },
+  );
+  return (
+    <form className="stack profile-editor" onSubmit={form.submit} noValidate>
+      {form.alert}
+      <ContactsForm form={form} />
+      <label>
+        Адрес доставки в Москве
+        <input
+          {...form.field('address')}
+          autoComplete="street-address"
+          maxLength={250}
+          placeholder="Улица, дом, квартира — необязательно"
+        />
+        <ErrorText form={form} name="address" />
+      </label>
+      <p>Данные сохраняются в этом браузере и подставляются при оформлении заказа.</p>
+      <div className="actions">
+        <button className="button">Сохранить профиль</button>
+        <button type="button" className="link" onClick={onClose}>
+          Отмена
+        </button>
+      </div>
+    </form>
+  );
+}
+
+function RecentOrders({ orders }) {
+  return (
+    <section className="panel recent-orders">
+      <div className="between">
+        <h2>Последние заказы</h2>
+        {orders.length > 0 && (
+          <a href="#/orders" className="link">
+            Все заказы <ChevronRight />
+          </a>
+        )}
+      </div>
+      {orders.length === 0 ? (
+        <div className="new-customer">
+          <div className="parcel">
+            <PackageOpen aria-hidden="true" />
+          </div>
+          <div>
+            <h3>Заказов пока нет</h3>
+            <p>Здесь появятся ваши покупки.</p>
+          </div>
+          <a className="button soft" href="#/catalog">
+            В каталог <ArrowRight />
+          </a>
+        </div>
+      ) : (
+        orders.slice(0, 3).map((order) => {
+          const product = findProduct(order.items[0].id);
+          return (
+            <a
+              key={order.id}
+              href={'#/orders?id=' + encodeURIComponent(order.id)}
+              className="recent-row"
+            >
+              <Image product={product} />
+              <div>
+                <strong>№ {order.id}</strong>
+                <p>{dateRu(order.createdAt)}</p>
+              </div>
+              <span className="saving">Принят</span>
+              <strong>{money(order.total)}</strong>
+              <ChevronRight />
+            </a>
+          );
+        })
+      )}
+    </section>
+  );
+}
+
+export function Profile() {
+  const {
+    state: { profile, orders, favorites },
+    cart,
+  } = useShop();
+  const [editing, setEditing] = useState(false);
+  const editButton = useRef(null);
+  const initials = profile.name
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((s) => s[0])
+    .join('')
+    .toUpperCase();
+  const sections = [
+    ['#/profile', UserRound, 'Мой профиль'],
+    ['#/orders', Package, 'Мои заказы', orders.length],
+    ['#/favorites', Heart, 'Избранное', favorites.length],
+    ['#/cart', ShoppingCart, 'Корзина', cart.reduce((n, p) => n + p.quantity, 0)],
+  ];
+  function closeEditor() {
+    setEditing(false);
+    requestAnimationFrame(() => editButton.current?.focus());
+  }
   return (
     <>
       <h1>Личный кабинет</h1>
-      <div className="commerce">
-        <form className="stack panel" onSubmit={form.submit} noValidate>
-          <h2>Контактные данные</h2>
-          <p>Сохраним контакты в этом браузере и подставим их при следующем оформлении.</p>
-          {form.alert}
-          <ContactsForm form={form} />
-          <button className="button">Сохранить профиль</button>
-        </form>
-        <aside className="panel stack">
-          <a className="row" href="#/orders">
-            <History />
-            История заказов · {state.orders.length}
-            <ChevronRight />
-          </a>
-          <a className="row" href="#/favorites">
-            <Heart />
-            Избранное · {state.favorites.length}
-            <ChevronRight />
-          </a>
+      <div className="account">
+        <aside className="panel account-menu" aria-label="Разделы личного кабинета">
+          <div className="identity">
+            <span className="avatar" aria-hidden="true">
+              {initials || <UserRound />}
+            </span>
+            <div>
+              <strong>{profile.name || 'Гость'}</strong>
+              <p>{profile.email || 'Профиль покупателя'}</p>
+            </div>
+          </div>
+          <div className="account-links">
+            {sections.map(([url, Icon, label, count]) => (
+              <a key={url} href={url} aria-current={url === '#/profile' ? 'page' : undefined}>
+                <Icon aria-hidden="true" />
+                {label}
+                {count !== undefined && <span>{count}</span>}
+              </a>
+            ))}
+          </div>
         </aside>
+        <div className="stack">
+          <section className="panel personal">
+            <div className="between">
+              <h2>Личные данные</h2>
+              {!editing && (
+                <button
+                  className="link"
+                  ref={editButton}
+                  onClick={() => {
+                    setEditing(true);
+                    requestAnimationFrame(() => document.getElementById('name')?.focus());
+                  }}
+                >
+                  <PencilLine /> Редактировать
+                </button>
+              )}
+            </div>
+            {editing ? (
+              <ProfileEditor onClose={closeEditor} />
+            ) : (
+              <dl className="personal-data">
+                {[
+                  [UserRound, 'Имя', profile.name, 'Не указано'],
+                  [Phone, 'Телефон', profile.phone, 'Не указан'],
+                  [Mail, 'Электронная почта', profile.email, 'Не указана'],
+                  [MapPin, 'Адрес доставки', profile.address, 'Не указан'],
+                ].map(([Icon, label, value, empty]) => (
+                  <div key={label}>
+                    <dt>
+                      <Icon aria-hidden="true" />
+                      {label}
+                    </dt>
+                    <dd>{value || empty}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+          </section>
+          <RecentOrders orders={orders} />
+        </div>
       </div>
     </>
   );
 }
+
 function Items({ items }) {
   return (
     <div className="items">
@@ -176,7 +339,6 @@ export function Checkout({ buy }) {
     {
       ...state.profile,
       delivery: 'pickup',
-      address: '',
       date: '',
       time: '',
       payment: 'card',
@@ -324,8 +486,10 @@ export function Checkout({ buy }) {
     </>
   );
 }
-export function Orders() {
+export function Orders({ selectedId }) {
   const { state, dispatch, notify } = useShop();
+  const selected = state.orders.find((order) => order.id === selectedId);
+  const orders = selected ? [selected] : state.orders;
   function repeat(items) {
     dispatch({ type: 'repeat', items });
     notify('Доступные товары добавлены по текущим ценам');
@@ -334,16 +498,16 @@ export function Orders() {
   return (
     <>
       <div className="between heading">
-        <h1>История заказов</h1>
-        <a href="#/profile" className="link">
-          Личный кабинет
+        <h1>{selected ? 'Детали заказа' : 'История заказов'}</h1>
+        <a href={selected ? '#/orders' : '#/profile'} className="link">
+          {selected ? 'Все заказы' : 'Личный кабинет'}
         </a>
       </div>
       {!state.orders.length ? (
         <Empty title="Заказов пока нет" />
       ) : (
         <div className="stack">
-          {state.orders.map((order) => {
+          {orders.map((order) => {
             const c = order.customer;
             return (
               <article className="panel order" key={order.id}>

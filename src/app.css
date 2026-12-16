@@ -129,7 +129,7 @@ a:hover,
   top: -150px;
   background: var(--panel);
   padding: 10px;
-  z-index: 5;
+  z-index: 35;
 }
 .skip:focus {
   top: 0;
@@ -282,7 +282,15 @@ nav,
   width: 15px;
   height: 15px;
 }
+html {
+  scroll-padding-bottom: 80px;
+  scroll-padding-top: calc(var(--header-height, 120px) + 16px);
+}
 header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--bg);
   border-bottom: 1px solid var(--line);
 }
 .mast {
@@ -609,7 +617,7 @@ footer {
   stroke-width: 1.8;
 }
 .bottom {
-  padding: 18px 0;
+  padding: 24px 0;
   border-top: 1px solid var(--line);
 }
 .panel,
@@ -708,6 +716,11 @@ input[type='checkbox'] {
   gap: 26px;
 }
 .filters {
+  position: sticky;
+  top: calc(var(--header-height) + 16px);
+  max-height: calc(100dvh - var(--header-height) - 32px);
+  overflow-y: auto;
+  z-index: 4;
   padding: 18px;
   gap: 22px;
 }
@@ -990,4 +1003,187 @@ dialog .actions {
 }
 .search input {
   padding-right: 4px;
+}
+
+.filter-fields {
+  display: flex;
+  flex-direction: column;
+  gap: inherit;
+}
+.filter-toggle,
+.show-results {
+  display: none;
+}
+.back-top {
+  position: fixed;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  z-index: 12;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: white;
+  background: var(--blue);
+  border: 1px solid #ffffff47;
+  box-shadow: 0 6px 22px #0003;
+  animation: enter 0.2s ease-out;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+.back-top svg {
+  width: 24px;
+  height: 24px;
+}
+.back-top:hover {
+  background: #1b53c5;
+  transform: translateY(-3px);
+}
+
+/* Личный кабинет */
+.account {
+  display: grid;
+  grid-template-columns: minmax(250px, 26%) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--gap);
+}
+.account-menu {
+  padding: 14px;
+}
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 8px 22px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 14px;
+}
+.identity strong {
+  font-size: 19px;
+  line-height: 1.3;
+}
+.identity p,
+.new-customer p,
+.recent-row p,
+.profile-editor p {
+  font-size: 14px;
+}
+.avatar,
+.parcel {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--soft);
+  color: var(--link);
+  font-size: 20px;
+  font-weight: 800;
+}
+.avatar {
+  background: linear-gradient(135deg, #498df8, #194bc9);
+  color: white;
+}
+.avatar svg,
+.parcel svg {
+  width: 28px;
+  height: 28px;
+}
+.account-links {
+  display: grid;
+  gap: 4px;
+}
+.account-links a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px;
+  border-radius: 11px;
+  font-size: 15px;
+  font-weight: 700;
+}
+.account-links a[aria-current],
+.account-links a:hover {
+  background: var(--soft);
+  color: var(--link);
+}
+.account-links a span {
+  margin-left: auto;
+  background: var(--field);
+  color: var(--muted);
+  border-radius: 9px;
+  min-width: 26px;
+  padding: 2px 6px;
+  text-align: center;
+  font-size: 13px;
+}
+.account .between .link {
+  font-size: 14px;
+  gap: 6px;
+}
+.account .link svg {
+  width: 17px;
+}
+.account .between {
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.personal-data {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px 20px;
+  margin: 24px 0 4px;
+}
+.personal-data dt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.personal-data svg {
+  color: var(--link);
+  width: 18px;
+  height: 18px;
+}
+.personal-data dd {
+  margin: 5px 0 0 26px;
+  overflow-wrap: anywhere;
+  font-weight: 700;
+}
+.profile-editor {
+  margin-top: 20px;
+}
+.new-customer,
+.recent-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-top: 22px;
+}
+.new-customer h3 {
+  margin-bottom: 4px;
+  font-size: 17px;
+}
+.new-customer .button,
+.recent-row .saving {
+  margin-left: auto;
+}
+.recent-row img {
+  width: 60px;
+  border-radius: 12px;
+}
+.recent-row + .recent-row {
+  border-top: 1px solid var(--line);
+  margin-top: 16px;
+}
+.recent-row .saving {
+  font-size: 14px;
+  font-weight: 650;
+}
+.recent-row strong {
+  font-size: 15px;
 }

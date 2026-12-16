@@ -6,7 +6,12 @@ const key = 'restok:kr5:v1';
 const Shop = createContext(null);
 export const useShop = () => useContext(Shop);
 const text = (value, n = 100) => (typeof value === 'string' ? value.trim().slice(0, n) : '');
-const contacts = (v) => ({ name: text(v?.name, 60), email: text(v?.email), phone: text(v?.phone, 30) });
+const contacts = (v) => ({
+  name: text(v?.name, 60),
+  email: text(v?.email),
+  phone: text(v?.phone, 30),
+  address: text(v?.address, 250),
+});
 const empty = { cart: [], favorites: [], orders: [], profile: contacts(), promo: '' };
 const array = (value) => (Array.isArray(value) ? value : []);
 const allowedPromo = (value) => (typeof value === 'string' && Object.hasOwn(promos, value) ? value : '');
@@ -98,7 +103,7 @@ function reducer(state, action) {
       return {
         ...state,
         orders: [action.order, ...state.orders].slice(0, 50),
-        profile: contacts(action.order.customer),
+        profile: { ...contacts(action.order.customer), address: state.profile.address },
         ...(action.direct ? {} : { cart: [], promo: '' }),
       };
     case 'repeat':

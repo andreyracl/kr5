@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowLeft, Search, SlidersHorizontal } from 'lucide-react';
+import { ArrowLeft, ChevronDown, Search, SlidersHorizontal } from 'lucide-react';
 import { products } from '../data';
 import { filterProducts } from '../utils';
 import { useShop } from '../store';
@@ -12,6 +12,8 @@ export function Catalog({ favorites = false, filters, setFilters }) {
   const [local, setLocal] = useState(defaults);
   const f = filters || local;
   const update = setFilters || setLocal;
+  const [expanded, setExpanded] = useState(false);
+  const filterCount = [f.category, f.condition, f.maxPrice, f.stock].filter(Boolean).length;
   const [query, setQuery] = useState(f.query);
   const list = favorites ? products.filter((p) => state.favorites.includes(p.id)) : products;
   const results = filterProducts(list, f);
@@ -58,48 +60,69 @@ export function Catalog({ favorites = false, filters, setFilters }) {
         </form>
       </div>
       <div className="catalog">
-        <aside className="panel filters">
+        <aside className="panel filters" data-expanded={expanded}>
           <div className="between">
             <h2>
               <SlidersHorizontal /> Фильтры
             </h2>
+            <button
+              className="filter-toggle"
+              aria-expanded={expanded}
+              aria-controls="filter-fields"
+              onClick={() => setExpanded(!expanded)}
+            >
+              <SlidersHorizontal /> Фильтры {filterCount > 0 && <span>({filterCount})</span>}
+              <ChevronDown />
+            </button>
             <button className="link" onClick={reset}>
               Сбросить
             </button>
           </div>
-          <label>
-            Категория
-            <select name="category" value={f.category} onChange={change}>
-              <option value="">Все категории</option>
-              {categories.map((c) => (
-                <option key={c}>{c}</option>
-              ))}
-            </select>
-          </label>
-          <label>
-            Состояние
-            <select name="condition" value={f.condition} onChange={change}>
-              <option value="">Любое</option>
-              <option>Отличное</option>
-              <option>Хорошее</option>
-            </select>
-          </label>
-          <label>
-            Цена до, ₽
-            <input
-              type="number"
-              min="0"
-              inputMode="numeric"
-              name="maxPrice"
-              placeholder="Без ограничения"
-              value={f.maxPrice}
-              onChange={change}
-            />
-          </label>
-          <label className="check">
-            <input type="checkbox" name="stock" checked={f.stock} onChange={change} />
-            Только в наличии
-          </label>
+          <div className="filter-fields" id="filter-fields">
+            <label>
+              Категория
+              <select name="category" value={f.category} onChange={change}>
+                <option value="">Все категории</option>
+                {categories.map((c) => (
+                  <option key={c}>{c}</option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Состояние
+              <select name="condition" value={f.condition} onChange={change}>
+                <option value="">Любое</option>
+                <option>Отличное</option>
+                <option>Хорошее</option>
+              </select>
+            </label>
+            <label>
+              Цена до, ₽
+              <input
+                type="number"
+                min="0"
+                inputMode="numeric"
+                name="maxPrice"
+                placeholder="Без ограничения"
+                value={f.maxPrice}
+                onChange={change}
+              />
+            </label>
+            <label className="check">
+              <input type="checkbox" name="stock" checked={f.stock} onChange={change} />
+              Только в наличии
+            </label>
+            <button
+              className="button show-results"
+              onClick={() => {
+                setExpanded(false);
+                document.querySelector('.filter-toggle')?.focus({ preventScroll: true });
+                document.querySelector('.catalog')?.scrollIntoView({ block: 'start' });
+              }}
+            >
+              Показать товары · {results.length}
+            </button>
+          </div>
         </aside>
         <section>
           <div className="between toolbar">
